@@ -1,7 +1,7 @@
 <!-- 이 파일은 profile/render.mjs 가 만듭니다. 내용은 profile/config.json 과 profile/details.md 에서 고치세요. -->
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg"><img src="./profile/cards/header-dark.svg" width="100%" alt="MJ KIM. Flutter 중심 크로스플랫폼 개발자"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg"><img src="./profile/cards/header-dark.svg" width="100%" alt="001014K. Flutter 중심 크로스플랫폼 개발자"></picture>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Stats: commits 854, PRs 0, issues 0, stars 0, repos 4"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Stats: commits 855, PRs 0, issues 0, stars 0, repos 4"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Languages: Dart 89.0%, TypeScript 3.3%, C++ 2.4%, CMake 1.9%, Other 3.5%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Contributions 854 in the last year, current streak 1 days, longest streak 3 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Contributions 855 in the last year, current streak 1 days, longest streak 3 days"></picture>
 </p>
 
 <p align="center">
