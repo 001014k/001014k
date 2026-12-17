@@ -1,23 +1,46 @@
-<!-- 헤더 배너 -->
-![header](https://capsule-render.vercel.app/api?type=waving&color=gradient&height=120&animation=fadeIn&section=footer&text=👨🏻‍💻)
+<!-- 이 파일은 profile/render.mjs 가 만듭니다. 내용은 profile/config.json 과 profile/details.md 에서 고치세요. -->
 
-<!-- 방문자 배지 추가 -->
 <p align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=001014k.001014k" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg"><img src="./profile/cards/header-dark.svg" width="100%" alt="MJ KIM. Flutter 중심 크로스플랫폼 개발자"></picture>
 </p>
 
-<!-- GitHub Stats -->
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=001014k&layout=compact&theme=blue_navy" />
-  <img src="https://github-readme-stats.vercel.app/api?username=001014k&show_icons=true&hide=contribs,prs&cache_seconds=86400&theme=blue_navy" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg"><img src="./profile/cards/about-dark.svg" width="100%" alt="About: TripNest 일정 화면 개편, AI 플래너 사용량 화면 추가 / Gemini로 Instagram 링크에서 장소 추출 / Supabase Realtime으로 친구 접속 상태 실시간 표시 / Flutter + Firebase 중고 장터 경매 시스템 개발 / 여행 앱 TripNest 개발 시작"></picture>
 </p>
 
----
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg"><img src="./profile/cards/stack-dark.svg" width="100%" alt="Stack: Flutter, Dart, Kotlin, React, JavaScript, TypeScript, Supabase, Firebase, Google Maps, Mapbox, Jenkins, Fastlane, Git, Xcode, Android Studio, Figma"></picture>
+</p>
 
-## 👋 안녕하세요, Flutter 중심 모바일 개발자 김명종입니다!
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Sample data. Stats: commits 420, PRs 18, issues 7, stars 12, repos 9"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Sample data. Languages: Dart 62.0%, TypeScript 17.0%, Kotlin 12.0%, JavaScript 9.0%"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Sample data. Contributions 1252 in the last year, current streak 2 days, longest streak 12 days"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-light.svg"><img src="./profile/cards/projects-dark.svg" width="100%" alt="Projects"></picture>
+</p>
+
+<p align="center">
+<a href="https://github.com/001014k/TripNest"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg"><img src="./profile/cards/project-1-dark.svg" width="49%" alt="TripNest: 지도에 마커를 찍고 친구와 실시간으로 함께 짜는 여행 메모·플래너 앱"></picture></a>
+<a href="https://github.com/001014k/trading-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg"><img src="./profile/cards/project-2-dark.svg" width="49%" alt="trading-platform: 실시간 입찰, 거래, 채팅 기능을 갖춘 중고 장터 경매 시스템"></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Pianuu999/Terra"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg"><img src="./profile/cards/project-3-dark.svg" width="49%" alt="Terra: 공공데이터로 유동인구와 상권을 분석해 추천하는 서비스 (협업)"></picture></a>
+<a href="https://github.com/001014k/Taxi-Driver-app"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg"><img src="./profile/cards/project-4-dark.svg" width="49%" alt="Taxi-Driver-app: 실시간 위치 기반 택시 호출과 기사·승객 매칭 앱"></picture></a>
+</p>
+
+<details>
+<summary><b>프로젝트와 경험 자세히 보기</b></summary>
+<br>
 
 React와 Flutter를 활용한 크로스플랫폼 앱·웹 개발자입니다.  
-**사용자 친화적인 UI/UX**와 **클린 아키텍처(MVVM)**를 기반으로 효율적이고 확장성 높은 앱을 설계·구현하는 데 집중합니다.
+**사용자 친화적인 UI/UX**와 <b>클린 아키텍처(MVVM)</b>를 기반으로 효율적이고 확장성 높은 앱을 설계·구현하는 데 집중합니다.
 
 현재 가장 공들인 프로젝트는 **TripNest** – 여행 메모·플래너 앱으로,  
 지도 기반 마커 관리, Supabase Realtime을 활용한 실시간 친구 협업, 다중 네비게이션(Google·Kakao·Naver Maps) 연동, 외부 링크(Instagram·YouTube) 저장 기능을 핵심으로 합니다.  
@@ -43,18 +66,6 @@ Provider 기반 상태 관리 경험을 바탕으로 데이터 흐름의 안정�
 
 문제 인식부터 해결까지 주도적으로 경험하며 성장하고, 팀 협업으로 더 나은 사용자 경험을 만드는 개발자가 되고자 합니다. 🚀
 
----
-
-## 📁 프로젝트 소개
-
-| 프로젝트명 | 설명 | 사용 기술 | 링크 |
-|------------|------|-----------|------|
-| 🗺️ TripNest | Supabase 기반의 여행지 마커 앱 (지도, 북마크, 친구 기능 포함) | <img src="https://img.shields.io/badge/Dart-0175C2?style=flat&logo=dart&logoColor=white"/> <img src="https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white"/> <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white"/> <img src="https://img.shields.io/badge/Google_Maps-4285F4?style=flat&logo=googlemaps&logoColor=white"/> | [<img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub"/>](https://github.com/001014k/TripNest) - 📱 개발중 |
-| 🛒 중고 장터 경매 시스템 | 실시간 입찰, 거래, 채팅 기능을 포함한 중고 거래 플랫폼 | <img src="https://img.shields.io/badge/Dart-0175C2?style=flat&logo=dart&logoColor=white"/> <img src="https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white"/> <img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black"/> | [<img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub"/>](https://github.com/001014k/trading-platform) |
-| 🏙️ Terra | 상권 추천 서비스 (실시간 데이터 기반 상권 분석 및 추천) |  <img src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=white"/> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black"/> <img src="https://img.shields.io/badge/Spring-6DB33F?style=flat&logo=spring&logoColor=white"/> <img src="https://img.shields.io/badge/MariaDB-003545?style=flat&logo=mariadb&logoColor=white"/> <img src="https://img.shields.io/badge/Mapbox-000000?style=flat&logo=mapbox&logoColor=white"/> | [<img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub"/>](https://github.com/Pianuu999/Terra) - 협업 작품 |
-
----
-
 ## 📌 프로젝트별 역할 및 기여
 
 ### 🗺️ TripNest
@@ -73,99 +84,15 @@ Provider 기반 상태 관리 경험을 바탕으로 데이터 흐름의 안정�
 - Mapbox 지도 시각화 및 JSON 파싱 처리
 - 상권 추천 로직 설계 및 UI 반영
 
----
+> 💡 "기술은 사람을 연결하는 다리입니다"
 
-## 🛠️ 프로젝트별 개발 도구
+</details>
 
-| 프로젝트명 | 개발 도구 |
-|------------|------------|
-| 🗺️ TripNest | <img src="https://img.shields.io/badge/Android_Studio-3DDC84?style=flat&logo=android-studio&logoColor=white"/> <img src="https://img.shields.io/badge/Xcode-147EFB?style=flat&logo=xcode&logoColor=white"/> <img src="https://img.shields.io/badge/VS_Code-007ACC?style=flat&logo=visual-studio-code&logoColor=white"/> |
-| 🛒 중고 장터 경매 시스템 | <img src="https://img.shields.io/badge/Android%20Studio-3DDC84?style=flat&logo=android-studio&logoColor=white"/> <img src="https://img.shields.io/badge/VS%20Code-007ACC?style=flat&logo=visual-studio-code&logoColor=white"/> |
-| 🏙️ Terra | <img src="https://img.shields.io/badge/IntelliJ_IDEA-000000?style=flat&logo=intellij-idea&logoColor=white"/> <img src="https://img.shields.io/badge/VS_Code-007ACC?style=flat&logo=visual-studio-code&logoColor=white"/> <img src="https://img.shields.io/badge/Figma-F24E1E?style=flat&logo=figma&logoColor=white"/> |
-
----
-
-## 📦 프로젝트별 GitHub Repo Cards
-
-<div align="center">
-
-<a href="https://github.com/001014k/TripNest" target="_blank">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=001014k&repo=TripNest&theme=blue_navy" alt="TripNest Repo Card" style="margin: 10px;" />
-</a>
-
-<a href="https://github.com/001014k/trading-platform" target="_blank">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=001014k&repo=trading-platform&theme=blue_navy" alt="Trading Platform Repo Card" style="margin: 10px;" />
-</a>
-
-<a href="https://github.com/Pianuu999/Terra" target="_blank">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Pianuu999&repo=Terra&theme=blue_navy" alt="Terra Repo Card" style="margin: 10px;" />
-</a>
-
-</div>
-
----
-
-## 🛠️ 사용 기술 (Tech Stack)
-
-<p align="left">
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Dart-0175C2?style=flat&logo=dart&logoColor=white" />
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black" />
-  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white" />
+<p align="center">
+<a href="https://github.com/001014k"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg"><img src="./profile/cards/link-1-dark.svg" width="23%" alt="GitHub"></picture></a>
+<a href="https://testflight.apple.com/join/wP415NqW"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg"><img src="./profile/cards/link-2-dark.svg" width="23%" alt="TestFlight"></picture></a>
 </p>
 
----
-
-## 🧰 개발 도구 (Tools)
-
-<p align="left">
-  <img src="https://img.shields.io/badge/VS Code-007ACC?style=flat&logo=visual-studio-code&logoColor=white" />
-  <img src="https://img.shields.io/badge/Xcode-147EFB?style=flat&logo=xcode&logoColor=white" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" />
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.svg"><img src="./profile/cards/footer-dark.svg" width="100%" alt="git push origin main. Everything up-to-date"></picture>
 </p>
-
----
-
-## 💪 개인 기술 스택 (Skills & Expertise)
-
-
-### 📱 모바일 앱 개발  
-Flutter, Dart, Kotlin, Android, iOS 등 모바일 앱 개발 역량
-
-<p align="left" style="margin-bottom: 20px;">
-  <img src="https://img.shields.io/badge/Dart-0175C2?style=flat&logo=dart&logoColor=white" alt="Dart" />
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white" alt="Flutter" />
-
-
-### 🌐 웹 개발  
-React, JavaScript 기반 웹 개발 경험
-
-<p align="left" style="margin-bottom: 20px;">
-  <img src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=white" alt="React" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JavaScript" />
-</p>
-
-
-### 🗄️ 백엔드 & DB  
-Supabase, Firebase 등 백엔드 및 데이터베이스 활용 능력
-
-<p align="left" style="margin-bottom: 20px;">
-  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white" alt="Supabase" />
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black" alt="Firebase" />
-</p>
-
-
-### 🔧 버전 관리 및 협업 도구  
-Git, GitHub 등 협업과 버전관리 도구 사용 경험
-
-<p align="left" style="margin-bottom: 20px;">
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub" />
-</p>
-
-
-
----
-
-<h3 align="center">💡 "기술은 사람을 연결하는 다리입니다"</h3>

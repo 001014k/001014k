@@ -1,0 +1,70 @@
+{
+  "username": "001014k",
+  "theme": "red",
+  "header": {
+    "name": "MJ KIM",
+    "role": "Flutter 중심 크로스플랫폼 개발자",
+    "location": "",
+    "identicon": ["11111", "00000", "10101", "00000", "11011"],
+    "photoCrop": null
+  },
+  "about": [
+    { "message": "TripNest 일정 화면 개편, AI 플래너 사용량 화면 추가", "date": "2026.12" },
+    { "message": "Gemini로 Instagram 링크에서 장소 추출", "date": "2026.09" },
+    { "message": "Supabase Realtime으로 친구 접속 상태 실시간 표시", "date": "2026.04" },
+    { "message": "Flutter + Firebase 중고 장터 경매 시스템 개발", "date": "2024.10" },
+    { "message": "여행 앱 TripNest 개발 시작", "date": "2024.07" }
+  ],
+  "stack": [
+    { "name": "Flutter", "icon": "flutter" },
+    { "name": "Dart", "icon": "dart" },
+    { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "React", "icon": "react" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "Supabase", "icon": "supabase" },
+    { "name": "Firebase", "icon": "firebase" },
+    { "name": "Google Maps", "icon": "googlemaps" },
+    { "name": "Mapbox", "icon": "mapbox" },
+    { "name": "Jenkins", "icon": "jenkins" },
+    { "name": "Fastlane", "icon": "fastlane" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Xcode", "icon": "xcode" },
+    { "name": "Android Studio", "icon": "androidstudio" },
+    { "name": "Figma", "icon": "figma" }
+  ],
+  "projects": [
+    {
+      "name": "TripNest",
+      "url": "https://github.com/001014k/TripNest",
+      "description": "지도에 마커를 찍고 친구와 실시간으로 함께 짜는 여행 메모·플래너 앱",
+      "language": "Dart",
+      "tags": ["Flutter", "Supabase", "Gemini"]
+    },
+    {
+      "name": "trading-platform",
+      "url": "https://github.com/001014k/trading-platform",
+      "description": "실시간 입찰, 거래, 채팅 기능을 갖춘 중고 장터 경매 시스템",
+      "language": "Dart",
+      "tags": ["Flutter", "Firebase"]
+    },
+    {
+      "name": "Terra",
+      "url": "https://github.com/Pianuu999/Terra",
+      "description": "공공데이터로 유동인구와 상권을 분석해 추천하는 서비스 (협업)",
+      "language": "JavaScript",
+      "tags": ["React", "Mapbox", "Spring"]
+    },
+    {
+      "name": "Taxi-Driver-app",
+      "url": "https://github.com/001014k/Taxi-Driver-app",
+      "description": "실시간 위치 기반 택시 호출과 기사·승객 매칭 앱",
+      "language": "TypeScript",
+      "tags": ["Kotlin", "Realtime"]
+    }
+  ],
+  "links": [
+    { "type": "github", "label": "GitHub", "url": "https://github.com/001014k" },
+    { "type": "testflight", "label": "TestFlight", "url": "https://testflight.apple.com/join/wP415NqW" }
+  ]
+}
