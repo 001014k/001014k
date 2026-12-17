@@ -25,6 +25,20 @@ const THEMES = {
     dark: { card: '#09120C', border: '#1A2C20', text: '#F0F8F2', sub: '#8DA596', sq: ['#102017', '#0F4425', '#146C38', '#1FA655', '#62DC90'] },
   },
 };
+// 무채색: 색 대신 테두리(ring)로 최장 연속 기록과 '기타'를 구분합니다.
+const gray = (l, d) => { const t = (a) => ({ ring: true, card: a[0], border: a[1], text: a[2], sub: a[3], sq: a.slice(4) }); return { light: t(l), dark: t(d) }; };
+Object.assign(THEMES, {
+  mono: gray(['#FAFAFA', '#DEDEDE', '#18181A', '#66666A', '#EBEBEB', '#CECECF', '#9C9C9E', '#4C4C4E', '#1E1E20'], ['#101011', '#29292B', '#F2F2F3', '#98989C', '#1D1D1F', '#3A3A3D', '#646468', '#B2B2B6', '#E8E8EA']),
+  warm: gray(['#F7F5F1', '#E0DCD4', '#2B2925', '#6F6A61', '#EAE6DF', '#D3CDC3', '#A9A297', '#6B655B', '#3F3B35'], ['#161513', '#2B2926', '#E4DFD6', '#968F85', '#22201D', '#3D3A35', '#625D55', '#A59E92', '#D0C9BD']),
+  slate: gray(['#FFFFFF', '#D1D9E0', '#1F2328', '#59636E', '#EFF2F5', '#D1D9E0', '#9AA4AF', '#59636E', '#25292E'], ['#0D1117', '#262C34', '#E6EDF3', '#8B949E', '#171C23', '#30363D', '#57606B', '#9DA7B2', '#D5DBE1']),
+});
+// 저채도 컬러: 회색 바탕 + 부드러운 포인트 색
+Object.assign(THEMES, {
+  sage: gray(['#F8FAF7', '#DAE2D8', '#1F2821', '#5F6C61', '#E8EEE6', '#C6D8C6', '#93B698', '#4F7F5B', '#2C5338'], ['#111512', '#262D28', '#E6ECE6', '#8F9C92', '#1B211D', '#2E4435', '#4B7257', '#7FAE8B', '#BBDCC1']),
+  forest: gray(['#FAF8F4', '#E2DDD3', '#26241F', '#6C675D', '#ECE9E1', '#C3D3C8', '#86A893', '#3F6F57', '#C0623F'], ['#131513', '#292D29', '#ECE8E0', '#989A90', '#1D211E', '#2A4336', '#42705A', '#74A78C', '#E09A78']),
+  dusk: gray(['#F7F9FC', '#D7DFEA', '#1C2430', '#5C687A', '#E7ECF3', '#C3D2E6', '#8FAED2', '#48719F', '#274970'], ['#10141A', '#252C37', '#E6EBF2', '#8D98A8', '#1A2029', '#2B3F58', '#466A94', '#7FA6D1', '#BFD7F0']),
+  lavender: gray(['#FAF8FC', '#E0DAE9', '#26212F', '#6A6377', '#EDE9F3', '#D5CAE7', '#AE9CCF', '#715C9C', '#493769'], ['#141218', '#2B2733', '#EBE7F1', '#9A93A7', '#1F1C26', '#3D3452', '#665689', '#A593CB', '#D8CCEE']),
+});
 const theme = THEMES[cfg.theme] ?? THEMES.red;
 
 /* ---------- 도구 ---------- */
@@ -265,16 +279,17 @@ const cards = {
     const list = all.slice(0, 4); const rest = all.slice(4).reduce((n, l) => n + l[1], 0); if (rest) list.push(['Other', rest]);
     const pct = list.map(([, v]) => (v / total) * 100); const sq = pct.map(Math.floor); // 최대 잉여법: 합이 정확히 100
     pct.map((p, i) => [p - sq[i], i]).sort((a, b) => b[0] - a[0]).slice(0, total ? 100 - sq.reduce((a, b) => a + b, 0) : 0).forEach(([, i]) => sq[i]++);
-    const color = [c.sq[3], c.sq[4], c.sq[2], c.sq[1], c.sub];
+    const color = [c.sq[3], c.sq[4], c.sq[2], c.sq[1], c.ring ? c.card : c.sub];
+    const line = (i, w) => (c.ring && i === 4 ? { extra: ` stroke="${c.sub}" stroke-width="${w}"` } : {});
     const k = new Card(630, 420, c, `${real ? '' : 'Sample data. '}Languages: ${list.map((l, i) => `${l[0]} ${pct[i].toFixed(1)}%`).join(', ')}`).head('languages', real ? '1 square = 1%' : '').sample();
-    const fills = sq.flatMap((n, i) => Array(n).fill(color[i]));
+    const fills = sq.flatMap((n, i) => Array(n).fill(i));
     for (let i = 0; i < 100; i++) {
       const [x, y] = [30 + (i % 10) * 32, 76 + Math.floor(i / 10) * 32];
-      k.rect(x, y, 27, 27, c.sq[0], { r: 6 }); if (fills[i]) k.rect(x, y, 27, 27, fills[i], { r: 6, cls: 'p', delay: 0.2 + i * 0.028 });
+      k.rect(x, y, 27, 27, c.sq[0], { r: 6 }); if (fills[i] !== undefined) k.rect(x + (fills[i] === 4 && c.ring ? 1 : 0), y + (fills[i] === 4 && c.ring ? 1 : 0), fills[i] === 4 && c.ring ? 25 : 27, fills[i] === 4 && c.ring ? 25 : 27, color[fills[i]], { r: 6, cls: 'p', delay: 0.2 + i * 0.028, ...line(fills[i], 2) });
     }
     list.forEach(([name, v], i) => {
       const y = 92 + i * 62; const on = { cls: 'f', delay: 0.5 + i * 0.35 };
-      k.rect(374, y - 4, 20, 20, color[i], { r: 5, cls: 'p', delay: on.delay });
+      k.rect(374, y - 4, 20, 20, color[i], { r: 5, cls: 'p', delay: on.delay, ...line(i, 2) });
       k.text(408, y + 13, name, { size: 22, bold: true, ...on }).text(408, y + 38, `${pct[i] < 0.1 ? '<0.1' : pct[i].toFixed(1)}%`, { size: 19, fill: c.sub, ...on });
     });
     return k;
@@ -283,6 +298,7 @@ const cards = {
     const days = data.days; const { best, now } = streaks(days); const first = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
     const k = new Card(1280, 290, c, `${real ? '' : 'Sample data. '}Contributions ${data.contributions} in the last year, current streak ${now.n} days, longest streak ${best.n} days`).head('streak', 'last 12 months').sample();
     const [p, s, X, Y] = [17.2, 14.2, 30, 112]; const cells = new Map(); let month = ''; let lastX = -99;
+    const mark = c.ring ? c.card : mode === 'dark' ? '#FFFFFF' : c.text; const ring = c.ring ? ` stroke="${c.text}" stroke-width="3"` : '';
     days.forEach((d, i) => {
       const [x, y] = [Math.floor((i + first) / 7), (i + first) % 7]; const key = `${x}|${d.level}`; const pos = [X + x * p, Y + y * p];
       cells.has(key) ? cells.get(key).push(pos) : cells.set(key, [pos]);
@@ -293,9 +309,9 @@ const cards = {
     for (const [key, list] of cells) { const [x, v] = key.split('|').map(Number); if (v) k.cells(list, s, c.sq[v], { r: 3, cls: 'f', delay: x * 0.035 + v * 0.05 }); }
     for (let i = best.from; i <= best.to; i++) {
       const j = i + first; const d = 2.6 + ((i - best.from) / Math.max(best.n, 1)) * Math.min(3, best.n * 0.14);
-      k.rect(X + Math.floor(j / 7) * p - 0.5, Y + (j % 7) * p - 0.5, s + 1, s + 1, mode === 'dark' ? '#FFFFFF' : c.text, { r: 3, cls: 'p', delay: d });
+      k.rect(X + Math.floor(j / 7) * p - 0.5, Y + (j % 7) * p - 0.5, s + 1, s + 1, mark, { r: 3, cls: 'p', delay: d, extra: ring });
     }
-    k.rect(X, 250, 13, 13, mode === 'dark' ? '#FFFFFF' : c.text, { r: 3 }).text(X + 22, 262, 'longest streak', { size: 16, fill: c.sub });
+    k.rect(X, 250, 13, 13, mark, { r: 3, extra: ring }).text(X + 22, 262, 'longest streak', { size: 16, fill: c.sub });
     const range = (r) => (r.n ? `${dot(days[r.from].date)} - ${dot(days[r.to].date)}` : '-');
     [[fmt(data.contributions), 'contributions', `${dot(days[0].date)} - ${dot(days.at(-1).date)}`], [`${now.n}d`, 'current', range(now)], [`${best.n}d`, 'longest', range(best)]].forEach(([v, name, when], i) => {
       const y = 100 + i * 66; const on = { cls: 'f', delay: 0.6 + i * 0.5 };
