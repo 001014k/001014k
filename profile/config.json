@@ -27,11 +27,11 @@
     { "name": "Google Maps", "icon": "googlemaps" },
     { "name": "Mapbox", "icon": "mapbox" },
     { "name": "Jenkins", "icon": "jenkins" },
-    { "name": "Fastlane", "icon": "fastlane" },
+    { "name": "Gemini", "icon": "googlegemini" },
     { "name": "Git", "icon": "git" },
     { "name": "Xcode", "icon": "xcode" },
     { "name": "Android Studio", "icon": "androidstudio" },
-    { "name": "Figma", "icon": "figma" }
+    { "name": "React Native", "icon": "react" }
   ],
   "projects": [
     {
@@ -60,7 +60,7 @@
       "url": "https://github.com/001014k/Taxi-Driver-app",
       "description": "실시간 위치 기반 택시 호출과 기사·승객 매칭 앱",
       "language": "TypeScript",
-      "tags": ["Kotlin", "Realtime"]
+      "tags": ["React Native", "Firebase"]
     }
   ],
   "links": [
