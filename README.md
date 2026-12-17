@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Sample data. Stats: commits 420, PRs 18, issues 7, stars 12, repos 9"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Sample data. Languages: Dart 62.0%, TypeScript 17.0%, Kotlin 12.0%, JavaScript 9.0%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Stats: commits 854, PRs 0, issues 0, stars 0, repos 4"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Languages: Dart 89.0%, TypeScript 3.3%, C++ 2.4%, CMake 1.9%, Other 3.5%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Sample data. Contributions 1252 in the last year, current streak 2 days, longest streak 12 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Contributions 854 in the last year, current streak 1 days, longest streak 3 days"></picture>
 </p>
 
 <p align="center">
