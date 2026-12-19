@@ -6,7 +6,7 @@
     "role": "Flutter 중심 크로스플랫폼 개발자",
     "location": "",
     "identicon": ["11111", "00000", "10101", "00000", "11011"],
-    "photoCrop": null
+    "photoCrop": { "x": 0, "y": 0, "size": 0.62 }
   },
   "about": [
     { "message": "TripNest 일정 화면 개편, AI 플래너 사용량 화면 추가", "date": "2026.12" },

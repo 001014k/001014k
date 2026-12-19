@@ -1,4 +1,5 @@
 // 모든 카드를 라이트/다크로 그리고 README.md 를 씁니다.
+import { existsSync } from 'node:fs';
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import * as icons from 'simple-icons';
 import sharp from 'sharp';
@@ -130,6 +131,14 @@ const LINE = {
   testflight: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
   fallback: '<path d="M8 6 2 12l6 6M16 6l6 6-6 6"/>',
 };
+// 공식 브랜드 색. 배경에 묻혀 거의 안 보이면(예: 다크 모드의 검은 Mapbox 로고) 글자색으로 바꿉니다.
+function brand(name, c) {
+  const si = icons[`si${name[0].toUpperCase()}${name.slice(1)}`];
+  if (!si || LINE[name]) return c.sq[3];
+  const lum = (h) => { const v = hex(h).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const [a, b] = [lum(`#${si.hex}`), lum(c.sq[0])];
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 1.3 ? c.text : `#${si.hex}`;
+}
 function icon(name, x, y, size, color) {
   const k = `si${name[0].toUpperCase()}${name.slice(1)}`;
   const t = `transform="translate(${r1(x)} ${r1(y)}) scale(${r2(size / 24)})"`;
@@ -167,7 +176,8 @@ const dot = (d) => d.slice(2).replaceAll('-', '.');
 /* ---------- 얼굴 (40x40) ---------- */
 // 1~7 = 밝기 단계, 0 = 빈칸
 async function portrait() {
-  const file = (await exists('avatar.jpg')) ? 'avatar.jpg' : (await exists('avatar.png')) ? 'avatar.png' : null;
+  // 1순위: fetch.mjs가 받아 온 GitHub 프로필 사진, 2순위: 직접 넣은 avatar.jpg/png
+  const file = ['data/avatar.png', 'avatar.jpg', 'avatar.png'].find((p) => existsSync(new URL(p, here))) ?? null;
   if (!file) {
     const rand = rng(cfg.username);
     return Array.from({ length: 1600 }, (_, i) => {
@@ -257,7 +267,7 @@ const cards = {
     list.forEach((t, i) => {
       const [x, y] = [30 + (i % 8) * p, 72 + Math.floor(i / 8) * p];
       k.add(`<g class="t" style="animation-delay:${r2(0.2 + (i % 8) * 0.14 + Math.floor(i / 8) * 0.5)}s">`);
-      k.rect(x, y, s, s, c.sq[0], { r: 14 }).add(icon(t.icon, x + s / 2 - 25, y + 26, 50, c.sq[3]));
+      k.rect(x, y, s, s, c.sq[0], { r: 14 }).add(icon(t.icon, x + s / 2 - 25, y + 26, 50, brand(t.icon, c)));
       k.text(x + s / 2, y + 112, t.name, { size: Math.min(18, r1(128 / (t.name.length * 0.6))), anchor: 'middle' }).add('</g>');
     });
     return k;
@@ -319,9 +329,21 @@ const cards = {
     });
     return k;
   },
-  projects(c) {
-    const k = new Card(1280, 72, c, 'Projects').head('projects', 'ls ~/projects');
+  projects(c, mode) {
+    const list = cfg.projects.slice(0, 4); const sc = 600 / 630; const rowH = 236 * sc + 18;
+    const k = new Card(1280, 78 + Math.ceil(list.length / 2) * rowH + 12, c, `Projects: ${list.map((p) => `${p.name}: ${p.description}`).join(' / ')}`).head('projects', 'ls ~/projects');
     for (let i = 0; i < 18; i++) k.rect(1246 - (18 - i) * 22 + 4, 27, 18, 18, c.sq[1 + (hash(`p${i}`) % 4)], { r: 4, cls: 'p', delay: 0.2 + i * 0.08 });
+    list.forEach((p, i) => embed(k, projectCard(c, p, i), 30 + (i % 2) * 620, 78 + Math.floor(i / 2) * rowH, sc));
+    return k;
+  },
+  links(c) {
+    const list = cfg.links.slice(0, 4); const w = (1220 - (list.length - 1) * 20) / list.length;
+    const k = new Card(1280, 186, c, `Links: ${list.map((l) => l.label).join(', ')}`).head('links', '바로가기');
+    list.forEach((l, i) => {
+      const x = 30 + i * (w + 20); const bw = 30 + 14 + measure(l.label, 23); const bx = x + (w - bw) / 2;
+      k.add(`<g class="t" style="animation-delay:${r2(0.2 + i * 0.25)}s">`).rect(x, 78, w, 84, c.card, { r: 14, extra: ` stroke="${c.border}" stroke-width="2"` });
+      k.add(icon(l.type, bx, 105, 30, c.sq[3])).text(bx + 44, 128, l.label, { size: 23, bold: true }).add('</g>');
+    });
     return k;
   },
   footer(c) {
@@ -331,25 +353,22 @@ const cards = {
     return k.text(30, 143, 'Everything up-to-date', { size: 24, bold: true, cls: 'f', delay: 3.4 });
   },
 };
-cfg.projects.slice(0, 4).forEach((p, i) => {
-  cards[`project-${i + 1}`] = (c) => {
-    const k = new Card(630, 236, c, `${p.name}: ${p.description}`);
-    k.rect(30, 33, 18, 18, c.sq[3], { r: 5, cls: 'p', delay: 0.1 + i * 0.2 }).text(62, 51, p.name, { size: 27, bold: true });
-    k.add(`<path d="M584 32h16v16M599 33l-18 18" fill="none" stroke="${c.sub}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`);
-    wrap(p.description, 22, 560, 2).forEach((l, j) => k.text(30, 98 + j * 33, l, { size: 22, fill: c.sub, cls: 'f', delay: 0.3 + i * 0.2 + j * 0.15 }));
-    k.rect(30, 184, 15, 15, c.sq[4], { r: 8 }).text(55, 198, p.language, { size: 19 });
-    let x = 598;
-    [...p.tags].reverse().forEach((t, j) => { const w = measure(t, 17) + 26; x -= w; k.add(`<g class="p" style="animation-delay:${r2(1 + i * 0.2 - j * 0.12 + 0.3)}s">`).rect(x, 174, w, 36, c.sq[0], { r: 8 }).text(x + w / 2, 198, t, { size: 17, anchor: 'middle' }).add('</g>'); x -= 10; });
-    return k;
-  };
-});
-cfg.links.slice(0, 4).forEach((l, i) => {
-  cards[`link-${i + 1}`] = (c) => {
-    const k = new Card(300, 84, c, l.label); const w = 30 + 14 + measure(l.label, 23); const x = (300 - w) / 2;
-    k.add(`<g class="p" style="animation-delay:${r2(0.2 + i * 0.25)}s">${icon(l.type, x, 27, 30, c.sq[3])}</g>`);
-    return k.text(x + 44, 50, l.label, { size: 23, bold: true });
-  };
-});
+function projectCard(c, p, i) {
+  const k = new Card(630, 236, c, `${p.name}: ${p.description}`);
+  k.rect(30, 33, 18, 18, c.sq[3], { r: 5, cls: 'p', delay: 0.1 + i * 0.2 }).text(62, 51, p.name, { size: 27, bold: true });
+  k.add(`<path d="M584 32h16v16M599 33l-18 18" fill="none" stroke="${c.sub}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+  wrap(p.description, 22, 560, 2).forEach((l, j) => k.text(30, 98 + j * 33, l, { size: 22, fill: c.sub, cls: 'f', delay: 0.3 + i * 0.2 + j * 0.15 }));
+  k.rect(30, 184, 15, 15, c.sq[4], { r: 8 }).text(55, 198, p.language, { size: 19 });
+  let x = 598;
+  [...p.tags].reverse().forEach((t, j) => { const w = measure(t, 17) + 26; x -= w; k.add(`<g class="p" style="animation-delay:${r2(1 + i * 0.2 - j * 0.12 + 0.3)}s">`).rect(x, 174, w, 36, c.sq[0], { r: 8 }).text(x + w / 2, 198, t, { size: 17, anchor: 'middle' }).add('</g>'); x -= 10; });
+  return k;
+}
+// 다른 카드를 테두리 있는 칸으로 넣습니다.
+function embed(parent, child, x, y, scale = 1) {
+  parent.rect(x, y, child.w * scale, child.h * scale, parent.c.card, { r: 14, extra: ` stroke="${parent.c.border}" stroke-width="2"` });
+  parent.add(`<g transform="translate(${r1(x)} ${r1(y)}) scale(${r2(scale)})">`, ...child.out, '</g>');
+  parent.med += child.med; parent.bold += child.bold; parent.kr += child.kr;
+}
 
 /* ---------- 쓰기 ---------- */
 await rm(new URL('cards/', here), { recursive: true, force: true });
@@ -362,15 +381,12 @@ for (const [name, draw] of Object.entries(cards)) for (const mode of ['light', '
 const pic = (name, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg"><img src="./profile/cards/${name}-dark.svg" width="${width}" alt="${esc(alt[name])}"></picture>`;
 const link = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const block = (...rows) => `<p align="center">\n${rows.join('\n')}\n</p>`;
-const projects = cfg.projects.slice(0, 4).map((p, i) => link(p.url, pic(`project-${i + 1}`, '49%')));
-const details = (await exists('details.md')) ? String(await read('details.md')).trim() : '';
 await writeFile(new URL('../README.md', here), [
-  '<!-- 이 파일은 profile/render.mjs 가 만듭니다. 내용은 profile/config.json 과 profile/details.md 에서 고치세요. -->',
+  '<!-- 이 파일은 profile/render.mjs 가 만듭니다. 내용은 profile/config.json 에서 고치세요. -->',
   block(pic('header', '100%')), block(pic('about', '100%')), block(pic('stack', '100%')),
   block(pic('stats', '49%'), pic('languages', '49%')), block(pic('streak', '100%')),
-  block(pic('projects', '100%')), block(...projects.slice(0, 2)), projects.length > 2 && block(...projects.slice(2)),
-  details && `<details>\n<summary><b>프로젝트와 경험 자세히 보기</b></summary>\n<br>\n\n${details}\n\n</details>`,
-  block(...cfg.links.slice(0, 4).map((l, i) => link(l.url, pic(`link-${i + 1}`, '23%')))),
+  block(pic('projects', '100%')),
+  block(pic('links', '100%')),
   block(pic('footer', '100%')),
 ].filter(Boolean).join('\n\n') + '\n');
 console.log(`카드 ${Object.keys(cards).length}종 x 2 완료 (${real ? '실제 데이터' : '샘플 데이터'})`);

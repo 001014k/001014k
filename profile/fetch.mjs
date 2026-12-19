@@ -11,6 +11,7 @@ const { username } = JSON.parse(await readFile(new URL('config.json', here), 'ut
 
 const query = `query($login:String!,$after:String){
   user(login:$login){
+    avatarUrl(size:400)
     followers{totalCount}
     pullRequests{totalCount}
     issues{totalCount}
@@ -65,5 +66,13 @@ const data = {
   days: cal.weeks.flatMap((w) => w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount, level: LEVEL[d.contributionLevel] }))),
 };
 await mkdir(new URL('data/', here), { recursive: true });
+// 헤더의 픽셀 얼굴은 GitHub 프로필 사진으로 그립니다. 사진을 바꾸면 다음 실행 때 따라 바뀝니다.
+try {
+  const img = await fetch(user.avatarUrl);
+  if (!img.ok) throw new Error(`HTTP ${img.status}`);
+  await writeFile(new URL('data/avatar.png', here), Buffer.from(await img.arrayBuffer()));
+} catch (e) {
+  console.log(`프로필 사진을 받지 못해 기존 이미지를 씁니다: ${e.message}`);
+}
 await writeFile(new URL('data/github.json', here), JSON.stringify(data, null, 2));
 console.log(`저장 완료: 기여 ${data.contributions}, 커밋 ${data.commits}, 저장소 ${data.repos}`);
