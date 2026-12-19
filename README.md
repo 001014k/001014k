@@ -22,11 +22,26 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-light.svg"><img src="./profile/cards/projects-dark.svg" width="100%" alt="Projects: TripNest: 지도에 마커를 찍고 친구와 실시간으로 함께 짜는 여행 메모·플래너 앱 / trading-platform: 실시간 입찰, 거래, 채팅 기능을 갖춘 중고 장터 경매 시스템 / Terra: 공공데이터로 유동인구와 상권을 분석해 추천하는 서비스 (협업) / Taxi-Driver-app: 실시간 위치 기반 택시 호출과 기사·승객 매칭 앱"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-light.svg"><img src="./profile/cards/projects-dark.svg" width="100%" alt="Projects"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/links-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/links-light.svg"><img src="./profile/cards/links-dark.svg" width="100%" alt="Links: GitHub, TestFlight"></picture>
+<a href="https://github.com/001014k/TripNest"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg"><img src="./profile/cards/project-1-dark.svg" width="49%" alt="TripNest: 지도에 마커를 찍고 친구와 실시간으로 함께 짜는 여행 메모·플래너 앱"></picture></a>
+<a href="https://github.com/001014k/trading-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg"><img src="./profile/cards/project-2-dark.svg" width="49%" alt="trading-platform: 실시간 입찰, 거래, 채팅 기능을 갖춘 중고 장터 경매 시스템"></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Pianuu999/Terra"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg"><img src="./profile/cards/project-3-dark.svg" width="49%" alt="Terra: 공공데이터로 유동인구와 상권을 분석해 추천하는 서비스 (협업)"></picture></a>
+<a href="https://github.com/001014k/Taxi-Driver-app"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg"><img src="./profile/cards/project-4-dark.svg" width="49%" alt="Taxi-Driver-app: 실시간 위치 기반 택시 호출과 기사·승객 매칭 앱"></picture></a>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/links-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/links-light.svg"><img src="./profile/cards/links-dark.svg" width="100%" alt="Links"></picture>
+</p>
+
+<p align="center">
+<a href="https://github.com/001014k"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg"><img src="./profile/cards/link-1-dark.svg" width="23%" alt="GitHub"></picture></a>
+<a href="https://testflight.apple.com/join/wP415NqW"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg"><img src="./profile/cards/link-2-dark.svg" width="23%" alt="TestFlight"></picture></a>
 </p>
 
 <p align="center">
