@@ -329,21 +329,14 @@ const cards = {
     });
     return k;
   },
-  projects(c, mode) {
-    const list = cfg.projects.slice(0, 4); const sc = 600 / 630; const rowH = 236 * sc + 18;
-    const k = new Card(1280, 78 + Math.ceil(list.length / 2) * rowH + 12, c, `Projects: ${list.map((p) => `${p.name}: ${p.description}`).join(' / ')}`).head('projects', 'ls ~/projects');
+  projects(c) {
+    const k = new Card(1280, 72, c, 'Projects').head('projects', 'ls ~/projects');
     for (let i = 0; i < 18; i++) k.rect(1246 - (18 - i) * 22 + 4, 27, 18, 18, c.sq[1 + (hash(`p${i}`) % 4)], { r: 4, cls: 'p', delay: 0.2 + i * 0.08 });
-    list.forEach((p, i) => embed(k, projectCard(c, p, i), 30 + (i % 2) * 620, 78 + Math.floor(i / 2) * rowH, sc));
     return k;
   },
   links(c) {
-    const list = cfg.links.slice(0, 4); const w = (1220 - (list.length - 1) * 20) / list.length;
-    const k = new Card(1280, 186, c, `Links: ${list.map((l) => l.label).join(', ')}`).head('links', '바로가기');
-    list.forEach((l, i) => {
-      const x = 30 + i * (w + 20); const bw = 30 + 14 + measure(l.label, 23); const bx = x + (w - bw) / 2;
-      k.add(`<g class="t" style="animation-delay:${r2(0.2 + i * 0.25)}s">`).rect(x, 78, w, 84, c.card, { r: 14, extra: ` stroke="${c.border}" stroke-width="2"` });
-      k.add(icon(l.type, bx, 105, 30, c.sq[3])).text(bx + 44, 128, l.label, { size: 23, bold: true }).add('</g>');
-    });
+    const k = new Card(1280, 72, c, 'Links').head('links', '바로가기');
+    for (let i = 0; i < 18; i++) k.rect(1246 - (18 - i) * 22 + 4, 27, 18, 18, c.sq[1 + (hash(`l${i}`) % 4)], { r: 4, cls: 'p', delay: 0.2 + i * 0.08 });
     return k;
   },
   footer(c) {
@@ -353,6 +346,16 @@ const cards = {
     return k.text(30, 143, 'Everything up-to-date', { size: 24, bold: true, cls: 'f', delay: 3.4 });
   },
 };
+// 프로젝트·링크는 누르면 이동해야 해서 카드마다 따로 만들고 각각 링크를 겁니다.
+cfg.projects.slice(0, 4).forEach((p, i) => { cards[`project-${i + 1}`] = (c) => projectCard(c, p, i); });
+cfg.links.slice(0, 4).forEach((l, i) => {
+  cards[`link-${i + 1}`] = (c) => {
+    const k = new Card(300, 84, c, l.label); const w = 30 + 14 + measure(l.label, 23); const x = (300 - w) / 2;
+    k.add(`<g class="p" style="animation-delay:${r2(0.2 + i * 0.25)}s">${icon(l.type, x, 27, 30, c.sq[3])}</g>`);
+    return k.text(x + 44, 50, l.label, { size: 23, bold: true });
+  };
+});
+
 function projectCard(c, p, i) {
   const k = new Card(630, 236, c, `${p.name}: ${p.description}`);
   k.rect(30, 33, 18, 18, c.sq[3], { r: 5, cls: 'p', delay: 0.1 + i * 0.2 }).text(62, 51, p.name, { size: 27, bold: true });
@@ -381,12 +384,13 @@ for (const [name, draw] of Object.entries(cards)) for (const mode of ['light', '
 const pic = (name, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg"><img src="./profile/cards/${name}-dark.svg" width="${width}" alt="${esc(alt[name])}"></picture>`;
 const link = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const block = (...rows) => `<p align="center">\n${rows.join('\n')}\n</p>`;
+const pairs = (list) => list.reduce((out, x, i) => (i % 2 ? out[out.length - 1].push(x) : out.push([x]), out), []);
 await writeFile(new URL('../README.md', here), [
   '<!-- 이 파일은 profile/render.mjs 가 만듭니다. 내용은 profile/config.json 에서 고치세요. -->',
   block(pic('header', '100%')), block(pic('about', '100%')), block(pic('stack', '100%')),
   block(pic('stats', '49%'), pic('languages', '49%')), block(pic('streak', '100%')),
-  block(pic('projects', '100%')),
-  block(pic('links', '100%')),
+  block(pic('projects', '100%')), ...pairs(cfg.projects.slice(0, 4).map((p, i) => link(p.url, pic(`project-${i + 1}`, '49%')))).map((r) => block(...r)),
+  block(pic('links', '100%')), block(...cfg.links.slice(0, 4).map((l, i) => link(l.url, pic(`link-${i + 1}`, '23%')))),
   block(pic('footer', '100%')),
 ].filter(Boolean).join('\n\n') + '\n');
 console.log(`카드 ${Object.keys(cards).length}종 x 2 완료 (${real ? '실제 데이터' : '샘플 데이터'})`);
