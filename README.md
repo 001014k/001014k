@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Stats: commits 863, PRs 0, issues 0, stars 0, repos 4"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Stats: commits 867, PRs 0, issues 0, stars 0, repos 4"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Languages: Dart 89.5%, TypeScript 3.1%, C++ 2.2%, CMake 1.8%, Other 3.4%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Contributions 863 in the last year, current streak 2 days, longest streak 3 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Contributions 867 in the last year, current streak 1 days, longest streak 3 days"></picture>
 </p>
 
 <p align="center">
