@@ -14,7 +14,7 @@
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Stats: commits 862, PRs 0, issues 0, stars 0, repos 4"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Languages: Dart 89.5%, TypeScript 3.1%, C++ 2.2%, CMake 1.8%, Other 3.4%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Languages: Dart 90.1%, TypeScript 2.9%, C++ 2.1%, CMake 1.7%, Other 3.3%"></picture>
 </p>
 
 <p align="center">
