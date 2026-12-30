@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Stats: commits 862, PRs 0, issues 0, stars 0, repos 4"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Languages: Dart 90.1%, TypeScript 2.9%, C++ 2.1%, CMake 1.7%, Other 3.3%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-dark.svg" width="49%" alt="Stats: commits 1008, PRs 3, issues 0, stars 0, repos 4"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-dark.svg" width="49%" alt="Languages: Dart 90.7%, TypeScript 2.8%, C++ 1.8%, JavaScript 1.5%, Other 3.2%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Contributions 862 in the last year, current streak 0 days, longest streak 3 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-dark.svg" width="100%" alt="Contributions 1008 in the last year, current streak 1 days, longest streak 3 days"></picture>
 </p>
 
 <p align="center">
